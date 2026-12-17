@@ -265,9 +265,11 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 1.5rem;
+    grid-auto-flow: dense; /* no hole before the wide card in two columns */
 }
 
 .map-card {
+    display: block;
     position: relative;
     overflow: hidden;
     aspect-ratio: 4/3;
@@ -303,9 +305,25 @@ body {
     transition: all 0.3s ease;
 }
 
-.map-card:hover .map-card-overlay {
+.map-card:hover .map-card-overlay,
+.map-card:focus-visible .map-card-overlay {
     transform: translateY(0);
     opacity: 1;
+}
+
+.map-card:focus-visible,
+.lightbox-btn:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+}
+
+/* Touch screens have no hover, so show the titles */
+@media (hover: none) {
+    .map-card-overlay {
+        padding: 2rem 1rem 1rem;
+        transform: none;
+        opacity: 1;
+    }
 }
 
 .map-card-overlay h3 {
@@ -499,65 +517,85 @@ body {
     color: var(--color-cyan);
 }
 
-/* Lightbox */
+/* Lightbox: the rows and columns are fixed, so nothing moves between maps */
 .lightbox {
-    position: fixed;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 1.5rem 1rem;
+    border: none;
     background: rgba(10, 22, 40, 0.97);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    color: var(--color-text);
+    touch-action: pan-y pinch-zoom;
 }
 
-.lightbox.active {
-    opacity: 1;
-    visibility: visible;
+.lightbox[open] {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) 4rem;
+    grid-template-rows: minmax(0, 1fr) 7rem;
+    animation: lightbox-fade 0.3s ease;
+}
+
+@keyframes lightbox-fade {
+    from { opacity: 0; }
+}
+
+.lightbox-img {
+    grid-area: 1 / 2;
+    place-self: center;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+}
+
+.lightbox-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.lightbox-btn:hover {
+    color: var(--color-cyan);
+}
+
+.lightbox-prev {
+    grid-area: 1 / 1;
+}
+
+.lightbox-next {
+    grid-area: 1 / 3;
 }
 
 .lightbox-close {
     position: absolute;
-    top: 2rem;
-    right: 2rem;
-    background: none;
-    border: none;
-    color: var(--color-text-muted);
+    top: 1rem;
+    right: 1.5rem;
+    width: 3rem;
+    height: 3rem;
     font-size: 2.5rem;
-    cursor: pointer;
-    transition: color 0.3s ease;
-    line-height: 1;
-}
-
-.lightbox-close:hover {
-    color: var(--color-cyan);
-}
-
-.lightbox-img {
-    max-width: 90%;
-    max-height: 75vh;
-    object-fit: contain;
-    border-radius: 4px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    z-index: 1;
 }
 
 .lightbox-caption {
+    grid-area: 2 / 1 / 3 / -1;
+    padding-top: 1rem;
     text-align: center;
-    margin-top: 1.5rem;
-    padding: 0 2rem;
+}
+
+.lightbox-position {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--color-cyan);
 }
 
 .lightbox-caption h3 {
     font-size: 1.25rem;
     font-weight: 500;
-    color: var(--color-text);
-    margin-bottom: 0.5rem;
 }
 
 .lightbox-caption p {
@@ -589,6 +627,29 @@ body {
 
     .map-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* The map gets the full width; the arrows move beside the caption */
+    .lightbox[open] {
+        grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+        grid-template-rows: minmax(0, 1fr) 10rem;
+        padding: 1rem 0.5rem;
+    }
+
+    .lightbox-img {
+        grid-area: 1 / 1 / 2 / -1;
+    }
+
+    .lightbox-prev {
+        grid-area: 2 / 1;
+    }
+
+    .lightbox-next {
+        grid-area: 2 / 3;
+    }
+
+    .lightbox-caption {
+        grid-area: 2 / 2;
     }
 
     .footer .container {

@@ -57,69 +57,93 @@
             <p class="section-intro">A selection of cartographic work from my ongoing exploration of GIS, terrain visualization, and data-driven mapping.</p>
 
             <div class="map-grid">
-                <div class="map-card map-card-featured">
+                <a href="images/water-west-rainfall.webp" class="map-card">
+                    <img src="images/water-west-rainfall.webp" alt="Illustrated map of average annual precipitation in the contiguous United States, dry red and orange in the West and green in the East" loading="lazy">
+                    <div class="map-card-overlay">
+                        <h3>Where the Rain Falls</h3>
+                        <p>Average annual precipitation, 1991–2020. Part of Water in the American West.</p>
+                    </div>
+                </a>
+
+                <a href="images/water-west-cadillac.webp" class="map-card">
+                    <img src="images/water-west-cadillac.webp" alt="Illustrated map of the contiguous United States in three rainfall classes: under 7 inches, 7 to 20 inches, and over 20 inches" loading="lazy">
+                    <div class="map-card-overlay">
+                        <h3>No Place to Inhabit at All</h3>
+                        <p>Where rain falls short of a farm, by Marc Reisner’s lines. Part of Water in the American West.</p>
+                    </div>
+                </a>
+
+                <a href="images/water-west-water-balance.webp" class="map-card">
+                    <img src="images/water-west-water-balance.webp" alt="Illustrated map of annual water balance in the contiguous United States, brown for deficit in the West and teal for surplus in the East" loading="lazy">
+                    <div class="map-card-overlay">
+                        <h3>Water Surplus and Deficit</h3>
+                        <p>Rain and snow minus the water the air could evaporate. Part of Water in the American West.</p>
+                    </div>
+                </a>
+
+                <a href="images/sky-islands.webp" class="map-card map-card-featured">
                     <img src="images/sky-islands.webp" alt="The Sky Islands of Arizona, New Mexico, and northern Mexico drawn as an archipelago" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>The Sky Islands</h3>
                         <p>Madrean mountain ranges drawn as an archipelago, with sea level at 1,600 meters</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="map-card">
+                <a href="images/luckiamute-watershed.webp" class="map-card">
                     <img src="images/luckiamute-watershed.webp" alt="Luckiamute River Watershed" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>Luckiamute River Watershed</h3>
                         <p>Administrative boundary map with terrain hillshade</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="map-card">
+                <a href="images/relative-elevation-model.webp" class="map-card">
                     <img src="images/relative-elevation-model.webp" alt="Relative Elevation Model" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>Relative Elevation Model</h3>
                         <p>REM visualization of river confluence</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="map-card">
+                <a href="images/crater-lake-ambient.webp" class="map-card">
                     <img src="images/crater-lake-ambient.webp" alt="Crater Lake with Ambient Occlusion" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>Crater Lake, Oregon</h3>
                         <p>Terrain with ambient occlusion layers</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="map-card">
+                <a href="images/beaver-restoration.webp" class="map-card">
                     <img src="images/beaver-restoration.webp" alt="Beaver Restoration Opportunities" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>Beaver Restoration</h3>
                         <p>Hexagonal tessellation analysis</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="map-card">
+                <a href="images/vintage-topo-hillshade.webp" class="map-card">
                     <img src="images/vintage-topo-hillshade.webp" alt="Vintage Topographic Map with Hillshade" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>Vintage Topo + Hillshade</h3>
                         <p>USGS quad enhanced with modern hillshade</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="map-card">
+                <a href="images/restoration-opportunities.webp" class="map-card">
                     <img src="images/restoration-opportunities.webp" alt="Watershed Restoration Opportunities" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>Restoration Opportunities</h3>
                         <p>Watershed series analysis</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="map-card">
+                <a href="images/forest-loss-h3.webp" class="map-card">
                     <img src="images/forest-loss-h3.webp" alt="PNW Forest Loss H3 Visualization" loading="lazy">
                     <div class="map-card-overlay">
                         <h3>PNW Forest Loss</h3>
                         <p>Interactive H3 hexagon visualization with deck.gl</p>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -211,14 +235,17 @@
     </section>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" aria-label="Close">&times;</button>
-        <img class="lightbox-img" src="" alt="">
-        <div class="lightbox-caption">
+    <dialog class="lightbox" id="lightbox" aria-label="Map viewer">
+        <button class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
+        <button class="lightbox-btn lightbox-prev" aria-label="Previous map">&#8249;</button>
+        <img class="lightbox-img" alt="">
+        <button class="lightbox-btn lightbox-next" aria-label="Next map">&#8250;</button>
+        <div class="lightbox-caption" aria-live="polite">
+            <span class="lightbox-position"></span>
             <h3></h3>
             <p></p>
         </div>
-    </div>
+    </dialog>
 
     <footer class="footer">
         <div class="container">
