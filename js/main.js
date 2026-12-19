@@ -47,42 +47,77 @@ document.querySelectorAll('.section').forEach(section => {
     observer.observe(section);
 });
 
-// Lightbox functionality
+// Lightbox: cycles through every map on the page, in page order
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = lightbox.querySelector('.lightbox-img');
-const lightboxCaption = lightbox.querySelector('.lightbox-caption');
-const lightboxClose = lightbox.querySelector('.lightbox-close');
+const lightboxTitle = lightbox.querySelector('h3');
+const lightboxDesc = lightbox.querySelector('p');
+const lightboxPosition = lightbox.querySelector('.lightbox-position');
+const cards = [...document.querySelectorAll('.map-card')];
+let current = 0;
 
-document.querySelectorAll('.map-card').forEach(card => {
-    card.addEventListener('click', () => {
-        const img = card.querySelector('img');
-        const title = card.querySelector('h3').textContent;
-        const desc = card.querySelector('p').textContent;
+function cardAt(index) {
+    return cards[(index + cards.length) % cards.length];
+}
 
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.querySelector('h3').textContent = title;
-        lightboxCaption.querySelector('p').textContent = desc;
+function showMap(index) {
+    const card = cardAt(index);
+    current = cards.indexOf(card);
 
-        lightbox.classList.add('active');
+    lightboxImg.src = card.href;
+    lightboxImg.alt = card.querySelector('img').alt;
+    lightboxTitle.textContent = card.querySelector('h3').textContent;
+    lightboxDesc.textContent = card.querySelector('p').textContent;
+
+    lightboxPosition.textContent = `${current + 1} of ${cards.length}`;
+
+    // Load the neighbors now, so the next step is immediate
+    [current - 1, current + 1].forEach(i => { new Image().src = cardAt(i).href; });
+}
+
+cards.forEach((card, index) => {
+    card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // keep "open in new tab"
+        e.preventDefault();
+        showMap(index);
+        lightbox.showModal();
         document.body.style.overflow = 'hidden';
     });
 });
 
-lightboxClose.addEventListener('click', closeLightbox);
+lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showMap(current - 1));
+lightbox.querySelector('.lightbox-next').addEventListener('click', () => showMap(current + 1));
+lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+
 lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-        closeLightbox();
-    }
+    if (e.target === lightbox) lightbox.close();
 });
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-        closeLightbox();
-    }
-});
-
-function closeLightbox() {
-    lightbox.classList.remove('active');
+// The browser closes a dialog on Escape and returns focus to the card
+lightbox.addEventListener('close', () => {
     document.body.style.overflow = '';
-}
+});
+
+lightbox.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft') showMap(current - 1);
+    if (e.key === 'ArrowRight') showMap(current + 1);
+});
+
+// Swipe, for one finger that moves mostly sideways
+let touchStart = null;
+
+lightbox.addEventListener('touchstart', (e) => {
+    const zoomed = window.visualViewport && window.visualViewport.scale > 1;
+    touchStart = e.touches.length === 1 && !zoomed ? e.touches[0] : null;
+}, { passive: true });
+
+lightbox.addEventListener('touchend', (e) => {
+    if (!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.clientX;
+    const dy = e.changedTouches[0].clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) {
+        showMap(current + (dx < 0 ? 1 : -1));
+    }
+});
