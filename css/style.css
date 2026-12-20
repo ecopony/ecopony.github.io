@@ -261,6 +261,11 @@ body {
     background: var(--color-bg-dark);
 }
 
+.story-link {
+    display: inline-block;
+    margin-bottom: 3rem;
+}
+
 .map-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));

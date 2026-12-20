@@ -1,0 +1,302 @@
+/*
+ * Scroll story: a sticky map stage and text steps that pass beside it.
+ * Colors come from style.css. The type matches the lettering on the sheets.
+ */
+
+.story {
+    --font-main: 'Kumbh Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --story-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Opening */
+.story-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 5rem 2rem 8rem;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(26, 95, 122, 0.3) 0%, transparent 50%),
+        linear-gradient(to bottom, var(--color-bg-dark) 0%, var(--color-bg) 100%);
+}
+
+.story-home {
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.story-home:hover {
+    color: var(--color-cyan);
+}
+
+.story-hero-content {
+    max-width: 44rem;
+}
+
+.story-kicker,
+.step-kicker {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+}
+
+.story-title {
+    margin: 1rem 0 2rem;
+    font-size: clamp(2.25rem, 7vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+}
+
+.story-lede {
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    line-height: 1.6;
+    color: var(--color-text);
+    text-wrap: pretty;
+}
+
+.story-lede-quiet {
+    margin-top: 1rem;
+    color: var(--color-text-muted);
+}
+
+/* Stage and steps, side by side */
+.scrolly {
+    display: grid;
+    grid-template-columns: minmax(20rem, 27rem) minmax(0, 1fr);
+    background: var(--color-bg-dark);
+}
+
+.story-stage {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 0 0;
+}
+
+/* The window the sheet is seen through */
+.story-viewport {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.story-camera {
+    position: absolute;
+    transform-origin: 0 0;
+    transition: transform 1.2s var(--story-ease);
+    will-change: transform;
+}
+
+.story-camera img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.story-camera img.is-active {
+    opacity: 1;
+}
+
+.story-caption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    height: 3.25rem;
+    padding-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.story-caption-count {
+    color: var(--color-cyan);
+    letter-spacing: 0.05em;
+}
+
+.story-caption-link {
+    margin-left: auto;
+    color: var(--color-text-muted);
+}
+
+.story-caption-link:hover {
+    color: var(--color-cyan);
+}
+
+.story-steps {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0 2.5rem 30vh;
+}
+
+.step {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0.3;
+    transition: opacity 0.5s ease;
+}
+
+.step.is-active {
+    opacity: 1;
+}
+
+.step h2 {
+    margin: 0.5rem 0 1rem;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.step h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.step p {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.step p + p {
+    margin-top: 0.9rem;
+}
+
+.step cite {
+    font-style: italic;
+}
+
+.step .step-stat {
+    font-size: clamp(4rem, 9vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--color-cyan);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Close */
+.story-outro {
+    padding: 6rem 0;
+    background: var(--color-bg);
+}
+
+.story-outro .story-lede {
+    max-width: 38rem;
+}
+
+.story-outro-note {
+    max-width: 38rem;
+    margin: 1rem 0 2.5rem;
+    color: var(--color-text-muted);
+}
+
+.story-outro .link-btn {
+    display: inline-block;
+}
+
+.story-sources {
+    max-width: 44rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-bg-light);
+}
+
+.story-sources h3 {
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-teal-light);
+}
+
+.story-sources p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.story-home:focus-visible,
+.story-caption-link:focus-visible,
+.story-outro .link-btn:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+}
+
+/* Narrow screens: the stage stays at the top and the text passes below it */
+@media (max-width: 800px) {
+    .scrolly {
+        display: block;
+    }
+
+    .story-stage {
+        z-index: 2;
+        height: calc(100vw / 1.294 + 3.25rem);
+        max-height: 60svh;
+        padding: 0;
+        background: var(--color-bg-dark);
+        box-shadow: 0 0.5rem 1rem var(--color-bg-dark);
+    }
+
+    .story-viewport {
+        border-radius: 0;
+    }
+
+    .story-caption {
+        padding: 0.75rem 1rem 0;
+    }
+
+    .story-steps {
+        padding: 0 1.5rem 20svh;
+    }
+
+    .step {
+        min-height: 60svh;
+        justify-content: flex-start;
+        padding-top: 2rem;
+    }
+
+    .step p {
+        font-size: 1.05rem;
+    }
+
+    .story-home {
+        left: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-camera,
+    .story-camera img,
+    .step {
+        transition: none;
+    }
+}
