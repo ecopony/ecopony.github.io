@@ -102,20 +102,16 @@
     border-radius: 4px;
 }
 
-.story-camera {
-    position: absolute;
-    transform-origin: 0 0;
-    transition: transform 1.2s var(--story-ease);
-    will-change: transform;
-}
-
+/* story.js gives each sheet its size and position */
 .story-camera img {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    left: 0;
+    max-width: none;
     opacity: 0;
-    transition: opacity 0.9s ease;
+    transform-origin: 0 0;
+    transition: opacity 0.9s ease, transform 1.2s var(--story-ease);
+    will-change: transform;
 }
 
 .story-camera img.is-active {
@@ -244,6 +240,10 @@
     color: var(--color-text-muted);
 }
 
+.story-sources p + p {
+    margin-top: 0.75rem;
+}
+
 .story-home:focus-visible,
 .story-caption-link:focus-visible,
 .story-outro .link-btn:focus-visible {
@@ -294,7 +294,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .story-camera,
     .story-camera img,
     .step {
         transition: none;
