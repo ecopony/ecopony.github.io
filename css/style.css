@@ -289,11 +289,22 @@ body {
     aspect-ratio: auto;
 }
 
+/* One column by two rows, for a portrait map. With the featured card it fills
+   the first two rows of three columns. */
+.map-card-tall {
+    grid-row: span 2;
+    aspect-ratio: auto;
+}
+
 .map-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
+}
+
+.map-card-tall img {
+    object-position: 20% 50%; /* keeps the start of the title */
 }
 
 .map-card:hover img {
@@ -611,6 +622,18 @@ body {
 }
 
 /* Responsive */
+/* The map grid has two columns or one here; a tall card would leave a hole */
+@media (max-width: 1161px) {
+    .map-card-tall {
+        grid-row: span 1;
+        aspect-ratio: 4/3;
+    }
+
+    .map-card-tall img {
+        object-position: top; /* keeps the title */
+    }
+}
+
 @media (max-width: 900px) {
     .experience-grid {
         grid-template-columns: 1fr;
