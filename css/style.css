@@ -289,8 +289,7 @@ body {
     aspect-ratio: auto;
 }
 
-/* One column by two rows, for a portrait map. Three of them, the featured card and
-   eight others fill six rows of three columns. */
+/* One column by two rows, for a portrait map */
 .map-card-tall {
     grid-row: span 2;
     aspect-ratio: auto;
@@ -311,8 +310,20 @@ body {
     object-position: 26% 50%; /* keeps the title and the top of the wall */
 }
 
+.map-card-second img {
+    object-position: 95% 50%; /* keeps the title and the lake, at the right */
+}
+
 .map-card-center img {
     object-position: center;
+}
+
+.map-card-top img {
+    object-position: top;
+}
+
+.map-card-low img {
+    object-position: bottom; /* keeps the title, at the bottom */
 }
 
 .map-card:hover img {
@@ -630,15 +641,45 @@ body {
 }
 
 /* Responsive */
-/* The map grid has two columns or one here. Only the lead card stays tall in two
-   columns, so that the cards fill the rows. */
+/* Three columns. Each card has a column (--col) and a height in pixels (--h), close to
+   the shape of its sheet, so almost nothing is cut. A grid row is 1px high, and the
+   24px at the end of each span are the gap. The heights make the columns end level. */
+@media (min-width: 1162px) {
+    .map-grid {
+        grid-auto-rows: 1px;
+        row-gap: 0;
+        margin-bottom: -24px;
+    }
+
+    .map-grid .map-card {
+        grid-column: var(--col);
+        grid-row: span calc(var(--h) + 24);
+        height: calc(var(--h) * 1px);
+        aspect-ratio: auto;
+    }
+
+    .map-grid .map-card-featured {
+        grid-column: var(--col) / span 2;
+    }
+
+    .map-grid .map-card-second img {
+        object-position: center;
+    }
+}
+
+/* The map grid has two columns or one here. Only the lead card and the
+   second one stay tall in two columns, so that the cards fill the rows. */
 @media (max-width: 1161px) {
-    .map-card-tall:not(.map-card-lead) {
+    .map-card-featured {
+        aspect-ratio: 3/2; /* holds its place before the picture loads */
+    }
+
+    .map-card-tall:not(.map-card-lead, .map-card-second) {
         grid-row: span 1;
         aspect-ratio: 4/3;
     }
 
-    .map-card-tall:not(.map-card-lead) img {
+    .map-card-tall:not(.map-card-lead, .map-card-second, .map-card-low) img {
         object-position: top; /* keeps the title */
     }
 
@@ -653,13 +694,18 @@ body {
         gap: 3rem;
     }
 
-    .map-card-lead {
+    .map-card-lead,
+    .map-card-second {
         grid-row: span 1;
         aspect-ratio: 4/3;
     }
 
     .map-card-lead img {
         object-position: top;
+    }
+
+    .map-card-second img {
+        object-position: 50% 35%; /* keeps the title and the wall */
     }
 
     .map-card-featured {
