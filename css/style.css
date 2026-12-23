@@ -289,8 +289,8 @@ body {
     aspect-ratio: auto;
 }
 
-/* One column by two rows, for a portrait map. With the featured card it fills
-   the first two rows of three columns. */
+/* One column by two rows, for a portrait map. Three of them, the featured card and
+   eight others fill six rows of three columns. */
 .map-card-tall {
     grid-row: span 2;
     aspect-ratio: auto;
@@ -305,6 +305,14 @@ body {
 
 .map-card-tall img {
     object-position: 20% 50%; /* keeps the start of the title */
+}
+
+.map-card-lead img {
+    object-position: 26% 50%; /* keeps the title and the top of the wall */
+}
+
+.map-card-center img {
+    object-position: center;
 }
 
 .map-card:hover img {
@@ -622,15 +630,20 @@ body {
 }
 
 /* Responsive */
-/* The map grid has two columns or one here; a tall card would leave a hole */
+/* The map grid has two columns or one here. Only the lead card stays tall in two
+   columns, so that the cards fill the rows. */
 @media (max-width: 1161px) {
-    .map-card-tall {
+    .map-card-tall:not(.map-card-lead) {
         grid-row: span 1;
         aspect-ratio: 4/3;
     }
 
-    .map-card-tall img {
+    .map-card-tall:not(.map-card-lead) img {
         object-position: top; /* keeps the title */
+    }
+
+    .map-card-lead img {
+        object-position: 14% 50%; /* the crop is narrower here, so keep the title */
     }
 }
 
@@ -638,6 +651,15 @@ body {
     .experience-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
+    }
+
+    .map-card-lead {
+        grid-row: span 1;
+        aspect-ratio: 4/3;
+    }
+
+    .map-card-lead img {
+        object-position: top;
     }
 
     .map-card-featured {
