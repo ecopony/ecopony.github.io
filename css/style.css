@@ -314,6 +314,10 @@ body {
     object-position: 95% 50%; /* keeps the title and the lake, at the right */
 }
 
+.map-card-lights img {
+    object-position: center;
+}
+
 .map-card-center img {
     object-position: center;
 }
@@ -667,19 +671,19 @@ body {
     }
 }
 
-/* The map grid has two columns or one here. Only the lead card and the
-   second one stay tall in two columns, so that the cards fill the rows. */
+/* The map grid has two columns or one here. Only the lead card, the
+   second one and the lighthouses stay tall in two columns, so that the cards fill the rows. */
 @media (max-width: 1161px) {
     .map-card-featured {
         aspect-ratio: 3/2; /* holds its place before the picture loads */
     }
 
-    .map-card-tall:not(.map-card-lead, .map-card-second) {
+    .map-card-tall:not(.map-card-lead, .map-card-second, .map-card-lights) {
         grid-row: span 1;
         aspect-ratio: 4/3;
     }
 
-    .map-card-tall:not(.map-card-lead, .map-card-second, .map-card-low) img {
+    .map-card-tall:not(.map-card-lead, .map-card-second, .map-card-lights, .map-card-low) img {
         object-position: top; /* keeps the title */
     }
 
@@ -695,7 +699,8 @@ body {
     }
 
     .map-card-lead,
-    .map-card-second {
+    .map-card-second,
+    .map-card-lights {
         grid-row: span 1;
         aspect-ratio: 4/3;
     }
@@ -706,6 +711,10 @@ body {
 
     .map-card-second img {
         object-position: 50% 35%; /* keeps the title and the wall */
+    }
+
+    .map-card-lights img {
+        object-position: bottom; /* keeps the title and the beams at the Columbia */
     }
 
     .map-card-featured {
