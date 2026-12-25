@@ -3,180 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ed Copony | Software Developer, M.S. in GIS</title>
+    <title>Ed Copony | Maps and software</title>
     <meta name="description" content="Software developer and cartographer based in Arizona. Master's in GIS.">
+    <link rel="canonical" href="https://ecopony.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ed Copony">
+    <meta property="og:url" content="https://ecopony.github.io/">
+    <meta property="og:title" content="Ed Copony | Maps made with code">
+    <meta property="og:description" content="Maps about water, terrain and the American West, by a software developer and cartographer in Arizona.">
+    <meta property="og:image" content="https://ecopony.github.io/images/social/home.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Sky Islands of Arizona, New Mexico and northern Mexico drawn as green islands in a pale blue sea">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "af5a5327817c40deb7596f322ebb92b6"}'></script>
 </head>
 <body>
-    <nav class="nav">
-        <div class="nav-container">
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#maps">Maps</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#writing">Writing</a></li>
-            </ul>
-        </div>
+    <nav class="nav" aria-label="Main">
+        <ul class="nav-links">
+            <li><a href="maps/">Maps</a></li>
+            <li><a href="#writing">Writing</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
     </nav>
 
-    <header class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Ed Copony</h1>
-            <p class="hero-subtitle">Software Developer, M.S.&nbsp;in&nbsp;GIS</p>
+    <!-- The first screen: close views of six maps. Each one opens its map. -->
+    <header class="front">
+        <div class="wall" id="maps">
+            <a class="wall-panel" href="maps/#sky-islands">
+                <img src="images/wall/sky-islands.webp" srcset="images/wall/sky-islands-half.webp 600w, images/wall/sky-islands.webp 1200w" sizes="(min-width: 801px) 30vw, 100vw" width="1200" height="1500" alt="">
+                <span>The Sky Islands</span>
+            </a>
+            <a class="wall-panel" href="maps/#lighthouses">
+                <img src="images/wall/lighthouses-washington.webp" srcset="images/wall/lighthouses-washington-half.webp 330w, images/wall/lighthouses-washington.webp 610w" sizes="(min-width: 801px) 14vw, 50vw" width="610" height="2013" alt="">
+                <span>Lighthouses of Washington</span>
+            </a>
+            <a class="wall-panel" href="maps/#uphill">
+                <img src="images/wall/uphill.webp" srcset="images/wall/uphill-half.webp 330w, images/wall/uphill.webp 358w" sizes="(min-width: 801px) 14vw, 50vw" width="358" height="1182" alt="">
+                <span>Uphill Toward Money</span>
+            </a>
+            <a class="wall-panel" href="maps/#columbia-gorge">
+                <img src="images/wall/columbia-gorge.webp" srcset="images/wall/columbia-gorge-half.webp 330w, images/wall/columbia-gorge.webp 356w" sizes="(min-width: 801px) 14vw, 50vw" width="356" height="1175" alt="">
+                <span>Columbia River Gorge</span>
+            </a>
+            <a class="wall-panel" href="maps/#carson-river">
+                <img src="images/wall/carson-river.webp" srcset="images/wall/carson-river-half.webp 330w, images/wall/carson-river.webp 364w" sizes="(min-width: 801px) 14vw, 50vw" width="364" height="1201" alt="">
+                <span>Carson River</span>
+            </a>
+            <a class="wall-panel" href="maps/#pac-man">
+                <img src="images/wall/pac-man.webp" srcset="images/wall/pac-man-half.webp 330w, images/wall/pac-man.webp 510w" sizes="(min-width: 801px) 14vw, 50vw" width="510" height="1683" alt="">
+                <span>The Fruit of <b>Pac-Man</b></span>
+            </a>
         </div>
-        <div class="hero-scroll">
-            <span>Scroll to explore</span>
-            <div class="scroll-indicator"></div>
+        <div class="front-words">
+            <h1>Ed Copony</h1>
+            <p>I&rsquo;m a software developer based in Arizona, and I make maps.</p>
+            <a href="maps/" class="link-btn">See all the maps</a>
         </div>
     </header>
 
+    <section class="section band">
+        <div class="container band-grid">
+            <div class="band-words">
+                <h2>Water in the American West</h2>
+                <p>The West does not have enough water where people want it. So people move it, mine it, or fight over it.</p>
+                <p>A map series, told as a story.</p>
+                <a href="water-in-the-west/" class="link-btn">Read the story</a>
+            </div>
+            <div class="band-art">
+                <img src="images/thumbs/water-west-colorado-h1120.webp" srcset="images/thumbs/water-west-colorado-h560.webp 433w, images/thumbs/water-west-colorado-h1120.webp 865w" sizes="(min-width: 901px) 260px, 33vw" width="865" height="1120" alt="The Colorado River drawn as a blue band as wide as its water" loading="lazy">
+                <img src="images/thumbs/water-west-uphill-h1120.webp" srcset="images/thumbs/water-west-uphill-h560.webp 433w, images/thumbs/water-west-uphill-h1120.webp 865w" sizes="(min-width: 901px) 260px, 33vw" width="865" height="1120" alt="The Central Arizona Project as a tall blue wall across Arizona" loading="lazy">
+                <img src="images/thumbs/water-west-owens-h1120.webp" srcset="images/thumbs/water-west-owens-h560.webp 433w, images/thumbs/water-west-owens-h1120.webp 865w" sizes="(min-width: 901px) 260px, 33vw" width="865" height="1120" alt="The Los Angeles Aqueduct as a tall blue wall across California" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section id="writing" class="section writing">
+        <div class="container">
+            <h2>Writing</h2>
+            <p class="section-intro">I write on Medium about how I make the maps, and about code for geospatial work.</p>
+            <ul class="articles">
+                <li><a href="https://medium.com/@edinspace/iterating-on-the-sky-islands-map-with-vectorcraft-and-blender-5af3f257ff87" target="_blank" rel="noopener">Iterating on the Sky Islands map with VectorCraft and Blender</a></li>
+                <li><a href="https://medium.com/@edinspace/rendering-vintage-topographic-maps-in-blender-with-claude-code-9cb9410bc224" target="_blank" rel="noopener">Rendering vintage topographic maps in Blender with Claude Code</a></li>
+                <li><a href="https://medium.com/@edinspace/building-a-geospatial-assistant-with-the-claude-agent-sdk-13a707c0a039" target="_blank" rel="noopener">Building a geospatial assistant with the Claude Agent SDK</a></li>
+                <li><a href="https://medium.com/@edinspace/map-breakdown-a-watershed-with-vignettes-94f817017e92" target="_blank" rel="noopener">Map breakdown: A watershed with vignettes</a></li>
+                <li><a href="https://medium.com/@edinspace/map-breakdown-the-fruit-of-pac-man-5c64f7aace91" target="_blank" rel="noopener">Map breakdown: The fruit of Pac-Man</a></li>
+            </ul>
+            <a href="https://medium.com/@edinspace" class="link-btn" target="_blank" rel="noopener">All articles on Medium</a>
+        </div>
+    </section>
+
     <section id="about" class="section about">
         <div class="container">
-            <h2 class="section-title">About</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="lead">I'm a software developer based in Arizona, and I make maps.</p>
-                    <p>I build software for a living and make maps on my own time. I earned a Master's degree in Geographic Information Science in 2023, and my work since then combines code and cartography.</p>
-                    <p>My main interests are terrain visualization, watershed analysis, and data-driven maps generated with code. I write about this work on Medium.</p>
-                </div>
-                <div class="about-links">
-                    <a href="https://github.com/ecopony" class="link-btn" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://www.linkedin.com/in/ecopony/" class="link-btn" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="https://medium.com/@edinspace" class="link-btn" target="_blank" rel="noopener">Medium</a>
-                </div>
+            <h2>About</h2>
+            <div class="about-text">
+                <p>I build software for a living and make maps on my own time. I earned a Master&rsquo;s degree in Geographic Information Science in 2023, and my work since then combines code and cartography.</p>
+                <p>My main interests are terrain visualization, watershed analysis, and data-driven maps generated with code.</p>
             </div>
-        </div>
-    </section>
-
-    <section id="maps" class="section maps">
-        <div class="container">
-            <h2 class="section-title">Maps</h2>
-            <p class="section-intro">A selection of cartographic work from my ongoing exploration of GIS, terrain visualization, and data-driven mapping.</p>
-            <a href="water-in-the-west/" class="link-btn story-link">Water in the American West: read the maps as a story</a>
-
-            <div class="map-grid">
-                <a href="images/water-west-uphill.webp" class="map-card map-card-tall map-card-lead" style="--col: 1; --h: 476">
-                    <img src="images/thumbs/water-west-uphill-736.webp" srcset="images/thumbs/water-west-uphill-368.webp 368w, images/thumbs/water-west-uphill-736.webp 736w" sizes="(min-width: 1162px) 368px, (min-width: 800px) 50vw, 100vw" alt="Tilted map of Arizona with the Central Arizona Project as a tall blue wall; a pipe on its top edge climbs in steps from Lake Havasu past Phoenix to Tucson and gets thinner, in front of rays from the Arizona flag" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Uphill Toward Money</h3>
-                        <p>The Central Arizona Project lifts the Colorado over the desert. Part of Water in the American West.</p>
-                    </div>
-                </a>
-
-                <a href="images/sky-islands.webp" class="map-card map-card-featured" style="--col: 2; --h: 476">
-                    <img src="images/thumbs/sky-islands-1498.webp" srcset="images/thumbs/sky-islands-749.webp 749w, images/thumbs/sky-islands-1498.webp 1498w" sizes="(min-width: 1162px) 749px, 100vw" alt="The Sky Islands of Arizona, New Mexico, and northern Mexico drawn as an archipelago" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>The Sky Islands</h3>
-                        <p>Madrean mountain ranges drawn as an archipelago, with sea level at 1,600 meters</p>
-                    </div>
-                </a>
-
-                <a href="images/lighthouses-washington.webp" class="map-card map-card-tall map-card-lights" style="--col: 2; --h: 490">
-                    <img src="images/thumbs/lighthouses-washington-736.webp" srcset="images/thumbs/lighthouses-washington-368.webp 368w, images/thumbs/lighthouses-washington-736.webp 736w" sizes="(min-width: 1162px) 368px, (min-width: 800px) 50vw, 100vw" alt="Night map of western Washington lit only by its lighthouses: lamps that turn throw amber and red beams over the sea and the hills, and the others glow in circles" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Lighthouses of Washington</h3>
-                        <p>Each lamp lights the land and sea as far as it can be seen. Only the lamps that turn throw beams.</p>
-                    </div>
-                </a>
-
-                <a href="images/fruit-of-pac-man.webp" class="map-card" style="--col: 1; --h: 281">
-                    <img src="images/thumbs/fruit-of-pac-man-728.webp" srcset="images/thumbs/fruit-of-pac-man-364.webp 364w, images/thumbs/fruit-of-pac-man-728.webp 728w" sizes="(min-width: 1162px) 364px, (min-width: 800px) 50vw, 100vw" alt="The contiguous United States drawn as a glowing blue arcade maze, with pixel fruit on the states that lead in each crop" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>The Fruit of Pac-Man</h3>
-                        <p>The state with the most land in each fruit from the game, drawn with code as an arcade maze</p>
-                    </div>
-                </a>
-
-                <a href="images/carson-river-rem-3d.webp" class="map-card" style="--col: 3; --h: 291">
-                    <img src="images/thumbs/carson-river-rem-3d-726.webp" srcset="images/thumbs/carson-river-rem-3d-363.webp 363w, images/thumbs/carson-river-rem-3d-726.webp 726w" sizes="(min-width: 1162px) 363px, (min-width: 800px) 50vw, 100vw" alt="Relative elevation model of the Carson River at Dayton, Nevada, as a lit blue relief with the river and its old channels in white" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Carson River in 3D</h3>
-                        <p>Height above the river as a model under a lamp, rendered in Blender</p>
-                    </div>
-                </a>
-
-                <a href="images/water-west-colorado.webp" class="map-card map-card-tall" style="--col: 1; --h: 469">
-                    <img src="images/thumbs/water-west-colorado-726.webp" srcset="images/thumbs/water-west-colorado-363.webp 363w, images/thumbs/water-west-colorado-726.webp 726w" sizes="(min-width: 1162px) 363px, (min-width: 800px) 50vw, 100vw" alt="Illustrated map of the Colorado River as a blue band as wide as its water; orange ribbons take water to farms and cities, and the band ends as a thread at the Mexican border" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>The River That Doesn&rsquo;t Reach the Sea</h3>
-                        <p>The Colorado, drawn as wide as its water. Part of Water in the American West.</p>
-                    </div>
-                </a>
-
-                <a href="images/water-west-water-balance.webp" class="map-card" style="--col: 3; --h: 279">
-                    <img src="images/thumbs/water-west-water-balance-726.webp" srcset="images/thumbs/water-west-water-balance-363.webp 363w, images/thumbs/water-west-water-balance-726.webp 726w" sizes="(min-width: 1162px) 363px, (min-width: 800px) 50vw, 100vw" alt="Illustrated map of annual water balance in the contiguous United States, brown for deficit in the West and teal for surplus in the East" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Water Surplus and Deficit</h3>
-                        <p>Rain and snow minus the water the air could evaporate. Part of Water in the American West.</p>
-                    </div>
-                </a>
-
-                <a href="images/water-west-owens.webp" class="map-card map-card-tall map-card-second" style="--col: 2; --h: 474">
-                    <img src="images/thumbs/water-west-owens-734.webp" srcset="images/thumbs/water-west-owens-367.webp 367w, images/thumbs/water-west-owens-734.webp 734w" sizes="(min-width: 1162px) 367px, (min-width: 800px) 50vw, 100vw" alt="Tilted map of California with the Los Angeles Aqueduct as a tall blue wall that falls from the Owens River to Los Angeles, and the empty basin of Owens Lake enlarged as a floating block" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>There It Is. Take It.</h3>
-                        <p>The Los Angeles Aqueduct runs downhill, and Owens Lake went dry. Part of Water in the American West.</p>
-                    </div>
-                </a>
-
-                <a href="images/columbia-gorge-terraces.webp" class="map-card" style="--col: 3; --h: 262">
-                    <img src="images/thumbs/columbia-gorge-terraces-726.webp" srcset="images/thumbs/columbia-gorge-terraces-363.webp 363w, images/thumbs/columbia-gorge-terraces-726.webp 726w" sizes="(min-width: 1162px) 363px, (min-width: 800px) 50vw, 100vw" alt="Columbia River Gorge terrain as stacked cut sheets in purple, magenta and yellow, with the name in metal letters that follow the river" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Columbia River Gorge Terraces</h3>
-                        <p>One cut sheet for each 40 meters of elevation, rendered in Blender</p>
-                    </div>
-                </a>
-
-                <a href="images/nehalem-blender-relief.webp" class="map-card map-card-tall map-card-center" style="--col: 1; --h: 443">
-                    <img src="images/thumbs/nehalem-blender-relief-726.webp" srcset="images/thumbs/nehalem-blender-relief-363.webp 363w, images/thumbs/nehalem-blender-relief-726.webp 726w" sizes="(min-width: 1162px) 363px, (min-width: 800px) 50vw, 100vw" alt="1985 USGS topographic map of Nehalem, Oregon, with raised terrain that throws shadows onto the map margin" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Nehalem Quadrangle, 1985</h3>
-                        <p>A scanned USGS sheet with relief and lamp light from Blender</p>
-                    </div>
-                </a>
-
-                <a href="images/luckiamute-watershed.webp" class="map-card map-card-top" style="--col: 3; --h: 279">
-                    <img src="images/thumbs/luckiamute-watershed-726.webp" srcset="images/thumbs/luckiamute-watershed-363.webp 363w, images/thumbs/luckiamute-watershed-726.webp 726w" sizes="(min-width: 1162px) 363px, (min-width: 800px) 50vw, 100vw" alt="Luckiamute River Watershed" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Luckiamute River Watershed</h3>
-                        <p>Administrative boundary map with terrain hillshade</p>
-                    </div>
-                </a>
-
-                <a href="images/crater-lake-ambient.webp" class="map-card map-card-tall map-card-low" style="--col: 2; --h: 474">
-                    <img src="images/thumbs/crater-lake-ambient-732.webp" srcset="images/thumbs/crater-lake-ambient-366.webp 366w, images/thumbs/crater-lake-ambient-732.webp 732w" sizes="(min-width: 1162px) 366px, (min-width: 800px) 50vw, 100vw" alt="Crater Lake with Ambient Occlusion" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Crater Lake, Oregon</h3>
-                        <p>Terrain with ambient occlusion layers</p>
-                    </div>
-                </a>
-
-                <a href="images/relative-elevation-model.webp" class="map-card" style="--col: 1; --h: 221">
-                    <img src="images/thumbs/relative-elevation-model-730.webp" srcset="images/thumbs/relative-elevation-model-365.webp 365w, images/thumbs/relative-elevation-model-730.webp 730w" sizes="(min-width: 1162px) 365px, (min-width: 800px) 50vw, 100vw" alt="Relative Elevation Model" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Relative Elevation Model</h3>
-                        <p>REM visualization of river confluence</p>
-                    </div>
-                </a>
-
-                <a href="images/restoration-opportunities.webp" class="map-card map-card-top" style="--col: 3; --h: 279">
-                    <img src="images/thumbs/restoration-opportunities-726.webp" srcset="images/thumbs/restoration-opportunities-363.webp 363w, images/thumbs/restoration-opportunities-726.webp 726w" sizes="(min-width: 1162px) 363px, (min-width: 800px) 50vw, 100vw" alt="Watershed Restoration Opportunities" loading="lazy">
-                    <div class="map-card-overlay">
-                        <h3>Restoration Opportunities</h3>
-                        <p>Watershed series analysis</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="section experience">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
 
             <div class="experience-grid">
                 <div class="experience-column">
@@ -232,47 +160,6 @@
         </div>
     </section>
 
-    <section id="writing" class="section writing">
-        <div class="container">
-            <h2 class="section-title">Writing</h2>
-            <p class="section-intro">I write about cartography, GIS techniques, and the intersection of code and maps on Medium.</p>
-
-            <div class="writing-topics">
-                <div class="topic">
-                    <h3>Geospatial + AI</h3>
-                    <p>Exploring Claude Agent SDK and MCP servers for geospatial workflows</p>
-                </div>
-                <div class="topic">
-                    <h3>Watershed Series</h3>
-                    <p>Deep dives into watershed analysis, REMs, and restoration planning</p>
-                </div>
-                <div class="topic">
-                    <h3>Terrain Visualization</h3>
-                    <p>Hillshade techniques, ambient occlusion, and beautiful terrain maps</p>
-                </div>
-                <div class="topic">
-                    <h3>Python + Maps</h3>
-                    <p>Generating stylized maps programmatically with Matplotlib</p>
-                </div>
-            </div>
-
-            <a href="https://medium.com/@edinspace" class="cta-btn" target="_blank" rel="noopener">Read on Medium</a>
-        </div>
-    </section>
-
-    <!-- Lightbox Modal -->
-    <dialog class="lightbox" id="lightbox" aria-label="Map viewer">
-        <button class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
-        <button class="lightbox-btn lightbox-prev" aria-label="Previous map">&#8249;</button>
-        <img class="lightbox-img" alt="">
-        <button class="lightbox-btn lightbox-next" aria-label="Next map">&#8250;</button>
-        <div class="lightbox-caption" aria-live="polite">
-            <span class="lightbox-position"></span>
-            <h3></h3>
-            <p></p>
-        </div>
-    </dialog>
-
     <footer class="footer">
         <div class="container">
             <p>&copy; 2026 Ed Copony</p>
@@ -280,10 +167,10 @@
                 <a href="https://github.com/ecopony" target="_blank" rel="noopener">GitHub</a>
                 <a href="https://www.linkedin.com/in/ecopony/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="https://medium.com/@edinspace" target="_blank" rel="noopener">Medium</a>
+                <a href="https://bsky.app/profile/edinspace.bsky.social" target="_blank" rel="noopener">Bluesky</a>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
     --color-text: #e8f4f8;
     --color-text-muted: #8ba4b4;
     --color-text-dim: #5a7a8a;
-    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-main: 'Kumbh Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -41,117 +41,7 @@ body {
     padding: 0 2rem;
 }
 
-/* Navigation */
-.nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    padding: 1rem 0;
-    background: linear-gradient(to bottom, var(--color-bg-dark) 0%, transparent 100%);
-    transition: background 0.3s ease;
-}
-
-.nav.scrolled {
-    background: rgba(10, 22, 40, 0.95);
-    backdrop-filter: blur(10px);
-}
-
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.nav-logo {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--color-cyan);
-    text-decoration: none;
-    letter-spacing: 0.1em;
-}
-
-.nav-links {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
-}
-
-.nav-links a {
-    color: var(--color-text-muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 400;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: var(--color-cyan);
-}
-
-/* Hero */
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    background:
-        radial-gradient(ellipse at 30% 20%, rgba(26, 95, 122, 0.3) 0%, transparent 50%),
-        radial-gradient(ellipse at 70% 80%, rgba(78, 205, 196, 0.15) 0%, transparent 40%),
-        linear-gradient(to bottom, var(--color-bg-dark) 0%, var(--color-bg) 100%);
-    overflow: hidden;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url('../images/luckiamute-watershed.webp');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.08;
-    pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-    padding: 2rem;
-}
-
-.hero-title {
-    font-size: clamp(3rem, 10vw, 6rem);
-    font-weight: 300;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, var(--color-text) 0%, var(--color-cyan) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.hero-subtitle {
-    font-size: clamp(1rem, 3vw, 1.5rem);
-    font-weight: 300;
-    color: var(--color-cyan);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-}
-
+/* Scroll cue, used by the story */
 .hero-scroll {
     position: absolute;
     bottom: 3rem;
@@ -185,27 +75,6 @@ body {
     padding: 6rem 0;
 }
 
-.section-title {
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--color-cyan);
-    margin-bottom: 3rem;
-    position: relative;
-    display: inline-block;
-}
-
-.section-title::after {
-    content: '';
-    position: absolute;
-    bottom: -0.5rem;
-    left: 0;
-    width: 2rem;
-    height: 1px;
-    background: var(--color-cyan);
-}
-
 .section-intro {
     font-size: 1.1rem;
     color: var(--color-text-muted);
@@ -213,42 +82,12 @@ body {
     margin-bottom: 3rem;
 }
 
-/* About */
-.about {
-    background: var(--color-bg);
-}
-
-.about-content {
-    display: grid;
-    gap: 3rem;
-}
-
-.about-text p {
-    margin-bottom: 1.5rem;
-    color: var(--color-text-muted);
-}
-
-.about-text .lead {
-    font-size: 1.3rem;
-    color: var(--color-text);
-    line-height: 1.7;
-}
-
-.about-links {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
 .link-btn {
     padding: 0.75rem 1.5rem;
     border: 1px solid var(--color-teal);
     color: var(--color-text);
     text-decoration: none;
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
+    transition: background 0.2s ease;
 }
 
 .link-btn:hover {
@@ -256,134 +95,7 @@ body {
     border-color: var(--color-teal);
 }
 
-/* Maps Gallery */
-.maps {
-    background: var(--color-bg-dark);
-}
-
-.story-link {
-    display: inline-block;
-    margin-bottom: 3rem;
-}
-
-.map-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 1.5rem;
-    grid-auto-flow: dense; /* no hole before the wide card in two columns */
-}
-
-.map-card {
-    display: block;
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4/3;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-/* Two columns by two rows, so the cards beside it leave no hole */
-.map-card-featured {
-    grid-column: span 2;
-    grid-row: span 2;
-    aspect-ratio: auto;
-}
-
-/* One column by two rows, for a portrait map */
-.map-card-tall {
-    grid-row: span 2;
-    aspect-ratio: auto;
-}
-
-.map-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.map-card-tall img {
-    object-position: 20% 50%; /* keeps the start of the title */
-}
-
-.map-card-lead img {
-    object-position: 26% 50%; /* keeps the title and the top of the wall */
-}
-
-.map-card-second img {
-    object-position: 95% 50%; /* keeps the title and the lake, at the right */
-}
-
-.map-card-lights img {
-    object-position: center;
-}
-
-.map-card-center img {
-    object-position: center;
-}
-
-.map-card-top img {
-    object-position: top;
-}
-
-.map-card-low img {
-    object-position: bottom; /* keeps the title, at the bottom */
-}
-
-.map-card:hover img {
-    transform: scale(1.05);
-}
-
-.map-card-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 2rem;
-    background: linear-gradient(to top, rgba(10, 22, 40, 0.95) 0%, transparent 100%);
-    transform: translateY(20px);
-    opacity: 0;
-    transition: all 0.3s ease;
-}
-
-.map-card:hover .map-card-overlay,
-.map-card:focus-visible .map-card-overlay {
-    transform: translateY(0);
-    opacity: 1;
-}
-
-.map-card:focus-visible,
-.lightbox-btn:focus-visible {
-    outline: 2px solid var(--color-cyan);
-    outline-offset: 2px;
-}
-
-/* Touch screens have no hover, so show the titles */
-@media (hover: none) {
-    .map-card-overlay {
-        padding: 2rem 1rem 1rem;
-        transform: none;
-        opacity: 1;
-    }
-}
-
-.map-card-overlay h3 {
-    font-size: 1.1rem;
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-    color: var(--color-text);
-}
-
-.map-card-overlay p {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-}
-
 /* Experience */
-.experience {
-    background: var(--color-bg);
-}
-
 .experience-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -469,59 +181,6 @@ body {
     letter-spacing: 0.05em;
 }
 
-/* Writing */
-.writing {
-    background: var(--color-bg-dark);
-}
-
-.writing-topics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
-}
-
-.topic {
-    padding: 1.5rem;
-    background: var(--color-bg);
-    border-left: 2px solid var(--color-teal);
-    transition: border-color 0.3s ease;
-}
-
-.topic:hover {
-    border-color: var(--color-cyan);
-}
-
-.topic h3 {
-    font-size: 1rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    color: var(--color-text);
-}
-
-.topic p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-}
-
-.cta-btn {
-    display: inline-block;
-    padding: 1rem 2.5rem;
-    background: var(--color-teal);
-    color: var(--color-text);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
-}
-
-.cta-btn:hover {
-    background: var(--color-teal-light);
-    transform: translateY(-2px);
-}
-
 /* Footer */
 .footer {
     padding: 3rem 0;
@@ -544,7 +203,9 @@ body {
 
 .footer-links {
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
 }
 
 .footer-links a {
@@ -644,103 +305,364 @@ body {
     color: var(--color-text-muted);
 }
 
-/* Responsive */
-/* Three columns. Each card has a column (--col) and a height in pixels (--h), close to
-   the shape of its sheet, so almost nothing is cut. A grid row is 1px high, and the
-   24px at the end of each span are the gap. The heights make the columns end level. */
-@media (min-width: 1162px) {
-    .map-grid {
-        grid-auto-rows: 1px;
-        row-gap: 0;
-        margin-bottom: -24px;
-    }
-
-    .map-grid .map-card {
-        grid-column: var(--col);
-        grid-row: span calc(var(--h) + 24);
-        height: calc(var(--h) * 1px);
-        aspect-ratio: auto;
-    }
-
-    .map-grid .map-card-featured {
-        grid-column: var(--col) / span 2;
-    }
-
-    .map-grid .map-card-second img {
-        object-position: center;
-    }
+/* Headings */
+h1,
+h2 {
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
-/* The map grid has two columns or one here. Only the lead card, the
-   second one and the lighthouses stay tall in two columns, so that the cards fill the rows. */
-@media (max-width: 1161px) {
-    .map-card-featured {
-        aspect-ratio: 3/2; /* holds its place before the picture loads */
-    }
+.section h2,
+.map-group h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
 
-    .map-card-tall:not(.map-card-lead, .map-card-second, .map-card-lights) {
-        grid-row: span 1;
-        aspect-ratio: 4/3;
-    }
+.section h2 {
+    margin-bottom: 1.5rem;
+}
 
-    .map-card-tall:not(.map-card-lead, .map-card-second, .map-card-lights, .map-card-low) img {
-        object-position: top; /* keeps the title */
-    }
+/* Navigation */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 3.5rem;
+    padding: 0 2rem;
+}
 
-    .map-card-lead img {
-        object-position: 14% 50%; /* the crop is narrower here, so keep the title */
+.nav a {
+    padding: 0.5rem 0;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    margin-left: auto;
+    list-style: none;
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+    color: var(--color-cyan);
+}
+
+a:focus-visible,
+.lightbox-btn:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+}
+
+/* First screen: the wall takes the height that the words leave */
+.front {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 3.5rem);
+    height: calc(100svh - 3.5rem);
+    min-height: 32rem;
+}
+
+.wall {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 2.2fr repeat(5, 1fr);
+}
+
+.wall-panel {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+}
+
+.wall-panel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wall-panel span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 3.5rem 1rem 0.9rem;
+    background: linear-gradient(to top, rgba(10, 22, 40, 0.88), transparent);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.wall-panel b {
+    font-weight: inherit;
+    white-space: nowrap;
+}
+
+.wall-panel:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.wall-panel:focus-visible {
+    outline-offset: -4px;
+}
+
+.front-words {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding: 1.75rem 2rem;
+}
+
+.front-words h1 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.front-words p {
+    font-size: 1.15rem;
+    text-wrap: balance;
+}
+
+.front-words .link-btn {
+    margin-left: auto;
+}
+
+/* A band features one body of work on the home page */
+.band {
+    background: var(--color-bg);
+}
+
+.band-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: 4rem;
+    align-items: center;
+}
+
+.band-words p {
+    margin-bottom: 1.25rem;
+    font-size: 1.15rem;
+}
+
+.band-words .link-btn {
+    display: inline-block;
+    margin-top: 0.75rem;
+}
+
+.band-art {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.band-art img,
+.map-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Writing and About */
+.articles {
+    margin-bottom: 2.5rem;
+    list-style: none;
+}
+
+.section-intro {
+    margin-bottom: 1.5rem;
+}
+
+.articles li {
+    border-top: 1px solid var(--color-bg-light);
+}
+
+.articles a {
+    display: block;
+    padding: 0.9rem 0;
+    color: var(--color-text);
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.articles a:hover {
+    color: var(--color-cyan);
+}
+
+.about {
+    background: var(--color-bg);
+}
+
+.about-text {
+    max-width: 42rem;
+    margin-bottom: 3.5rem;
+    font-size: 1.1rem;
+}
+
+.about-text p + p {
+    margin-top: 1rem;
+}
+
+/* Maps page. Each map grows in proportion to its shape (--r, width / height),
+   so the maps in a row are whole and have the same height. */
+.gallery {
+    padding: 2.5rem 0 6rem;
+}
+
+.gallery .container {
+    max-width: 1440px;
+}
+
+.gallery h1 {
+    margin-bottom: 2rem;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.map-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin: 5rem 0 1.5rem;
+}
+
+.map-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.map-row + .map-row {
+    margin-top: 3.5rem;
+}
+
+.map {
+    flex: var(--r) 1 0;
+    min-width: 0;
+}
+
+.map-card {
+    display: block;
+}
+
+.map figcaption {
+    max-width: 34rem;
+    padding-top: 0.9rem;
+}
+
+.map h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.map p {
+    margin-top: 0.25rem;
+    color: var(--color-text-muted);
+}
+
+.map-article {
+    display: inline-block;
+    margin-top: 0.4rem;
+    color: var(--color-cyan);
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .map-row-four {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 1.5rem;
     }
 }
 
 @media (max-width: 900px) {
-    .experience-grid {
-        grid-template-columns: 1fr;
+    .experience-grid,
+    .band-grid {
+        grid-template-columns: minmax(0, 1fr);
         gap: 3rem;
     }
+}
 
-    .map-card-lead,
-    .map-card-second,
-    .map-card-lights {
-        grid-row: span 1;
-        aspect-ratio: 4/3;
+/* The wall becomes rows of one, two and three maps */
+@media (max-width: 800px) {
+    .front {
+        min-height: 38rem;
     }
 
-    .map-card-lead img {
-        object-position: top;
+    .wall {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: 1.2fr 1fr 1fr;
     }
 
-    .map-card-second img {
-        object-position: 50% 35%; /* keeps the title and the wall */
+    .wall-panel {
+        grid-column: span 2;
     }
 
-    .map-card-lights img {
-        object-position: bottom; /* keeps the title and the beams at the Columbia */
+    .wall-panel:first-child {
+        grid-column: 1 / -1;
     }
 
-    .map-card-featured {
-        grid-column: span 1;
-        grid-row: span 1;
-        aspect-ratio: 4/3;
+    .wall-panel:nth-child(2),
+    .wall-panel:nth-child(3) {
+        grid-column: span 3;
+    }
+
+    .wall-panel:nth-child(2) img {
+        object-position: 50% 82%; /* keeps the beams at the Columbia */
+    }
+
+    .wall-panel span {
+        padding: 2rem 0.75rem 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .front-words {
+        padding: 1.25rem;
+    }
+
+    .front-words .link-btn {
+        margin: 0.5rem 0 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .map-row,
+    .map-row-four {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+
+    .map-row + .map-row {
+        margin-top: 2.5rem;
     }
 }
 
 @media (max-width: 600px) {
+    .container,
+    .nav {
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+    }
+
+    .nav,
     .nav-links {
-        display: none;
+        gap: 1.25rem;
     }
 
     .section {
         padding: 4rem 0;
     }
 
-    .map-grid {
-        grid-template-columns: 1fr;
-    }
-
     /* The map gets the full width; the arrows move beside the caption */
     .lightbox[open] {
         grid-template-columns: 3rem minmax(0, 1fr) 3rem;
-        grid-template-rows: minmax(0, 1fr) 10rem;
+        grid-template-rows: minmax(0, 1fr) 13rem;
         padding: 1rem 0.5rem;
     }
 
@@ -763,5 +685,11 @@ body {
     .footer .container {
         flex-direction: column;
         text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }
