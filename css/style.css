@@ -201,6 +201,13 @@ body {
     color: var(--color-text-dim);
 }
 
+.footer .footer-note {
+    flex-basis: 100%;
+    max-width: 44rem;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
 .footer-links {
     display: flex;
     flex-wrap: wrap;
