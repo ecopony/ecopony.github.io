@@ -585,6 +585,11 @@ a:focus-visible,
         grid-template-columns: 1fr 1fr;
         gap: 2.5rem 1.5rem;
     }
+
+    /* An odd last map fills its row */
+    .map-row-four .map:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 900px) {
