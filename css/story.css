@@ -215,6 +215,16 @@
     color: var(--color-text-muted);
 }
 
+.story-outro-note:has(+ .story-outro-note) {
+    margin-bottom: 0;
+}
+
+.story-outro-note a {
+    color: var(--color-cyan);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
 .story-outro .link-btn {
     display: inline-block;
 }
@@ -246,6 +256,7 @@
 
 .story-home:focus-visible,
 .story-caption-link:focus-visible,
+.story-outro-note a:focus-visible,
 .story-outro .link-btn:focus-visible {
     outline: 2px solid var(--color-cyan);
     outline-offset: 2px;
